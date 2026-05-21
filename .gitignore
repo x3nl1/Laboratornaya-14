@@ -1,0 +1,66 @@
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ===== Go =====
+*.exe
+*.exe~
+*.dll
+*.test
+*.out
+go.work
+go.work.sum
+collector
+collector.exe
+arrow_server
+arrow_server.exe
+
+# ===== Rust =====
+target/
+**/*.rs.bk
+*.pdb
+
+# ===== Data artefacts =====
+data/raw/*.json
+data/raw/*.jsonl
+data/processed/*.parquet
+data/processed/*.csv
+data/aggregated/*.json
+*.parquet
+*.png
+!docs/**/*.png
+*.html
+!docs/**/*.html
+plots/
+
+# ===== IDE / OS =====
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ===== Docker / k8s =====
+.minikube/
+
+# ===== Maturin / wheels =====
+*.whl
+
+# ===== Logs =====
+*.log
+logs/
