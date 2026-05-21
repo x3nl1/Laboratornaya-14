@@ -42,6 +42,7 @@ data/raw/*.jsonl
 data/processed/*.parquet
 data/processed/*.csv
 data/aggregated/*.json
+data/bench/
 *.parquet
 *.png
 !docs/**/*.png

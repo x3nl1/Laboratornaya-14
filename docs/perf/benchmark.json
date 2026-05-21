@@ -1,0 +1,18 @@
+[
+  {
+    "name": "go",
+    "elapsed_s": 6.145,
+    "peak_rss_mb": 12.16,
+    "avg_cpu_pct": 0.25,
+    "jsonl_bytes": 37889,
+    "jsonl_rows": 180
+  },
+  {
+    "name": "python",
+    "elapsed_s": 6.444,
+    "peak_rss_mb": 3.45,
+    "avg_cpu_pct": 0.49,
+    "jsonl_bytes": 41060,
+    "jsonl_rows": 180
+  }
+]
