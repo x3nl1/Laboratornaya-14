@@ -1,0 +1,63 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: collector
+  namespace: lab14
+  labels:
+    app: collector
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: collector
+  template:
+    metadata:
+      labels:
+        app: collector
+    spec:
+      containers:
+        - name: collector
+          image: lab14-collector:dev
+          imagePullPolicy: IfNotPresent
+          args:
+            - "--meters=100"
+            - "--tick=200ms"
+            - "--window=5s"
+            - "--flush=2s"
+            - "--batch=50"
+            - "--out=/data/window.jsonl"
+            - "--etcd=etcd:2379"
+            - "--etcd-prefix=/lab14/collectors/"
+          env:
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+          # Resource requests/limits ОБЯЗАТЕЛЬНЫ — HPA без них не работает
+          # (типичная ошибка №5 повышенного уровня).
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "64Mi"
+            limits:
+              cpu: "500m"
+              memory: "256Mi"
+          volumeMounts:
+            - name: shared-data
+              mountPath: /data
+      volumes:
+        - name: shared-data
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: collector
+  namespace: lab14
+spec:
+  selector:
+    app: collector
+  clusterIP: None
+  ports:
+    - port: 8081
+      targetPort: 8081

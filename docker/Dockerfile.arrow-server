@@ -1,0 +1,21 @@
+ARG GO_VERSION=1.21
+
+FROM golang:${GO_VERSION}-alpine AS build
+WORKDIR /src
+
+COPY arrow-server/go.mod arrow-server/go.sum ./arrow-server/
+WORKDIR /src/arrow-server
+RUN go mod download
+
+WORKDIR /src
+COPY arrow-server ./arrow-server
+WORKDIR /src/arrow-server
+RUN CGO_ENABLED=0 GOOS=linux go build -ldflags="-s -w" -o /out/arrow-server ./cmd/arrow-server
+
+
+FROM gcr.io/distroless/static-debian12:nonroot
+USER nonroot:nonroot
+COPY --from=build /out/arrow-server /arrow-server
+EXPOSE 8080
+ENTRYPOINT ["/arrow-server"]
+CMD ["--addr=:8080", "--source=/data/window.jsonl"]

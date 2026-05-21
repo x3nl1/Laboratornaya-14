@@ -1,0 +1,34 @@
+# Multi-stage build для Go-сборщика энергопотребления.
+#
+# Stage 1: компиляция статического бинарника на Alpine + Go.
+# Stage 2: минимальный образ — distroless (не scratch, потому что нужен
+# ca-certificates для подключения к etcd по https и tzdata для time.LoadLocation).
+
+ARG GO_VERSION=1.21
+
+FROM golang:${GO_VERSION}-alpine AS build
+WORKDIR /src
+
+# Кэшируем зависимости отдельно, чтобы пересборка кода не тянула go mod заново.
+COPY go-collector/go.mod go-collector/go.sum ./go-collector/
+WORKDIR /src/go-collector
+RUN go mod download
+
+# Копируем исходники и собираем статический бинарник без cgo.
+WORKDIR /src
+COPY go-collector ./go-collector
+WORKDIR /src/go-collector
+RUN CGO_ENABLED=0 GOOS=linux go build -ldflags="-s -w" -o /out/collector ./cmd/collector
+
+
+FROM gcr.io/distroless/static-debian12:nonroot
+LABEL org.opencontainers.image.title="lab14-collector"
+LABEL org.opencontainers.image.description="Distributed energy meter collector (Go)"
+LABEL org.opencontainers.image.source="https://github.com/x3nl1/Laboratornaya-14"
+
+USER nonroot:nonroot
+COPY --from=build /out/collector /collector
+WORKDIR /
+
+ENTRYPOINT ["/collector"]
+CMD ["--meters=30", "--tick=1s", "--window=10s", "--out=/data/window.jsonl"]
