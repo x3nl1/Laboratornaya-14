@@ -1,0 +1,16 @@
+[build-system]
+requires = ["maturin>=1.4,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "energy_validator"
+version = "0.1.0"
+description = "Energy meter validation library (Rust + PyO3) for lab 14"
+requires-python = ">=3.9"
+authors = [
+  { name = "Agapov Stepan", email = "stepanagapov2005@gmail.com" }
+]
+
+[tool.maturin]
+features = ["pyo3/extension-module"]
+module-name = "energy_validator"
