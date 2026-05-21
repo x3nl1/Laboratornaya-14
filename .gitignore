@@ -24,10 +24,12 @@ htmlcov/
 *.out
 go.work
 go.work.sum
-collector
-collector.exe
-arrow_server
-arrow_server.exe
+# собранные бинарники в корне (не в исходниках!)
+/bin/
+/collector
+/collector.exe
+/arrow_server
+/arrow_server.exe
 
 # ===== Rust =====
 target/
