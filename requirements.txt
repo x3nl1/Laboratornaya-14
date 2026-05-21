@@ -1,0 +1,30 @@
+# Корневые зависимости для всего конвейера.
+# Для Rust-валидатора отдельно: cd rust-validator && maturin develop --release
+
+# Анализ
+polars>=0.20
+duckdb>=0.10
+pyarrow>=15.0
+pandas>=2.0
+
+# Сетевой клиент
+requests>=2.31
+
+# Визуализация
+plotly>=5.18
+matplotlib>=3.8
+
+# Стрим (опционально, для NATS)
+nats-py>=2.6
+
+# Дашборд
+streamlit>=1.30
+streamlit-autorefresh>=1.0
+
+# Бенчмарки
+psutil>=5.9
+
+# Тесты и dev
+pytest>=7.4
+pytest-asyncio>=0.23
+pyyaml>=6.0
