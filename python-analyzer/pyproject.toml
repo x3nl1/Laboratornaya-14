@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "python-analyzer"
+version = "0.1.0"
+description = "Polars/DuckDB analyzer for energy meter aggregates (lab14, variant 19)"
+requires-python = ">=3.10"
+dependencies = [
+  "polars>=0.20",
+  "duckdb>=0.10",
+  "pyarrow>=15.0",
+  "plotly>=5.18",
+  "matplotlib>=3.8",
+  "requests>=2.31",
+  "pandas>=2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=7.4",
+  "pytest-cov>=4.1",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["python_analyzer*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
